@@ -1,0 +1,62 @@
+# The "chromrep" environment: the packages and versions of the env the paper pipeline ran in on Minerva
+#     /path/to/env/bin/python   (jobs use ${CR_PYTHON:-that path})
+#
+# DOCUMENTATION FIRST, recipe second.  This file was written from the code, the
+# job scripts and the project's notes, not from `pip freeze` on the cluster.
+# Versions are pinned only where there is evidence for them (cited per line);
+# everything else is left unpinned on purpose.  The authoritative lock is:
+#     env -u PYTHONPATH -u PYTHONHOME "$PY" -m pip freeze --all
+#     env -u PYTHONPATH -u PYTHONHOME "$PY" -m pip list --user    # ~/.local user-site packages
+# run on Minerva; replace this file with that output when you have it.
+#
+# Installing into the env on Minerva: the login profile sets PYTHONPATH to the
+# system Python 3.12 site-packages, and pip then reads a 3.12 dist-info as
+# satisfying a 3.11 requirement, prints "Requirement already satisfied",
+# installs nothing, and leaves the import broken.  ALWAYS:
+#     env -u PYTHONPATH -u PYTHONHOME "$PY" -m pip install --user <pkg>
+# and verify the import afterwards.  `conda activate` does not resolve on this
+# account; call the interpreter by absolute path.  Never set PYTHONNOUSERSITE:
+# pynndescent (and other packages) live only in ~/.local/lib/python3.11/site-packages.
+name: chromrep
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11              # the env the paper ran in is 3.11
+  # MUST STAY PINNED.  numpy 2.x removes numpy._core.multiarray paths that
+  # accelerate 1.4.0 needs ("numpy 2.4.x ... breaks accelerate 1.4.0", CLAUDE.md).
+  # Do not let any later install upgrade it: install GPU extras with --no-deps.
+  - numpy=1.26.4
+  - scipy                    # unpinned: no version evidence for this env
+  - scikit-learn=1.6.1       # measured in the cluster env 2026-11-04
+  - pandas                   # unpinned: build_refwin22_repeat_families.py
+  - joblib                   # unpinned: refwin22_chrom_resolution.py --clf lr
+  - matplotlib               # unpinned: every figure script
+  - pip
+  - pip:
+      # torch 2.6.0 (CUDA 12): the Caduceus wheels below are built against torch 2.6 /
+      # cu12 (README, Requirements; project notes record torch 2.6.0+cu124).
+      - torch==2.6.0
+      # measured in the cluster env 2026-11-04 (the Caduceus tie_weights patch was
+      # first written under 4.57; README, Requirements)
+      - transformers==5.3.0
+      - accelerate==1.4.0      # CLAUDE.md: the version numpy 2 breaks
+      - xgboost                # unpinned: refwin22_chrom_resolution.py --clf xgb
+      - umap-learn             # unpinned: layer_chrom_umap, plot_layer_*, plot_patient_chrom_umap, umap_chrom_aggregate_22chr
+      - pynndescent            # unpinned; installed --user on Minerva (lives in ~/.local only)
+      - pyfaidx                # unpinned: every script that reads fasta/chr*.fa
+      # Caduceus-PS remote code.  Installed with --no-deps so numpy stays 1.26.4 and
+      # torch stays 2.6.0; exact wheels (README, Requirements):
+      #   causal_conv1d-1.5.0.post8+cu12torch2.6cxx11abiFALSE-cp311
+      #   mamba_ssm-2.2.4+cu12torch2.6cxx11abiFALSE-cp311
+      # plus the patches listed there (mamba_ssm generation.py stub, tie_weights
+      # signature in the Caduceus checkpoint; setup/patch_caduceus.py).  Importing mamba_ssm needs a GPU driver.
+      - causal_conv1d==1.5.0.post8
+      - mamba_ssm==2.2.4
+# Not pip packages:
+#   * Model checkpoints load with trust_remote_code from local dirs (GPU nodes are
+#     offline: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 in run/common.sh).
+# External tools (Minerva modules; paths in chromrep/paths.py, overridable):
+#   * BLAST+ 2.16.0   blastn, makeblastdb   (CR_BLASTN, CR_MAKEBLASTDB)
+#   * TRF 4.10.0-rc2  Tandem Repeats Finder (CR_TRF)
+#   * LSF (bsub; bjobs optionally, by patient_manipulation_table.py)

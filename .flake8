@@ -1,0 +1,9 @@
+[flake8]
+max-line-length = 120
+extend-ignore = E203, W503
+exclude = .git, __pycache__, outputs, logs
+# every script puts the repo on sys.path before importing chromrep, so imports follow code
+per-file-ignores =
+    [0-9]_*/*.py: E402
+    run/*.py: E402
+    tests/*.py: E402

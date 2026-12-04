@@ -1,0 +1,10 @@
+#BSUB -P acc_YOUR_PROJECT
+#BSUB -q gpuexpress
+#BSUB -n 4
+#BSUB -R "rusage[mem=24000] span[hosts=1]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -R h100nvl
+#BSUB -W 14:00
+#BSUB -o logs/%J_%I.14_miss_records.out
+#BSUB -e logs/%J_%I.14_miss_records.err
+#BSUB -L /bin/bash

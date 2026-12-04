@@ -1,0 +1,10 @@
+#BSUB -P acc_YOUR_PROJECT
+#BSUB -q gpuexpress
+#BSUB -n 4
+#BSUB -R "rusage[mem=48000] span[hosts=1]"
+#BSUB -gpu "num=1:mode=shared:mps=no:gmem=30G"
+#BSUB -R h100nvl
+#BSUB -W 4:00
+#BSUB -o logs/%J_%I.01_layers_probe_models.out
+#BSUB -e logs/%J_%I.01_layers_probe_models.err
+#BSUB -L /bin/bash

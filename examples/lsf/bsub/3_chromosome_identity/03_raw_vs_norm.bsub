@@ -1,0 +1,8 @@
+#BSUB -P acc_YOUR_PROJECT
+#BSUB -q premium
+#BSUB -n 2
+#BSUB -R "rusage[mem=16000] span[hosts=1]"
+#BSUB -W 4:00
+#BSUB -o logs/%J.03_raw_vs_norm.out
+#BSUB -e logs/%J.03_raw_vs_norm.err
+#BSUB -L /bin/bash

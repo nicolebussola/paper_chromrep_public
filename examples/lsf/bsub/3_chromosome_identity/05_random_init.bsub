@@ -1,0 +1,8 @@
+#BSUB -P acc_YOUR_PROJECT
+#BSUB -q premium
+#BSUB -n 8
+#BSUB -R "rusage[mem=32000] span[hosts=1]"
+#BSUB -W 6:00
+#BSUB -o logs/%J.05_random_init.out
+#BSUB -e logs/%J.05_random_init.err
+#BSUB -L /bin/bash

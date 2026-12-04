@@ -1,0 +1,13 @@
+# run outputs and data never go in git (anchored to the repo root so a vendored
+# package's own data/ or logs/ subdirectory is not silently dropped)
+/outputs/
+/data/
+/logs/
+*.npz
+*.npy
+*.pt
+__pycache__/
+*.pyc
+*.stdout
+*.stderr
+.DS_Store

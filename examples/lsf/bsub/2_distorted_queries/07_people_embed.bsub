@@ -1,0 +1,10 @@
+#BSUB -P acc_YOUR_PROJECT
+#BSUB -q gpuexpress
+#BSUB -n 2
+#BSUB -R "rusage[mem=32000] span[hosts=1]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -R h100nvl
+#BSUB -W 6:00
+#BSUB -o logs/%J_%I.07_people_embed.out
+#BSUB -e logs/%J_%I.07_people_embed.err
+#BSUB -L /bin/bash

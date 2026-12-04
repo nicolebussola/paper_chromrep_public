@@ -1,0 +1,8 @@
+#BSUB -P acc_YOUR_PROJECT
+#BSUB -q premium
+#BSUB -n 16
+#BSUB -R "rusage[mem=16000] span[hosts=1]"
+#BSUB -W 12:00
+#BSUB -o logs/%J_%I.02_blast_reference.out
+#BSUB -e logs/%J_%I.02_blast_reference.err
+#BSUB -L /bin/bash
