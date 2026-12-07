@@ -310,7 +310,7 @@ The code is released under the MIT license (`LICENSE`). It does not cover the mo
 
 ```bibtex
 @article{Bussolaglm2026,
-  title   = {Genomic Language Models Fail to Localize Sequences at Chromosome Resolution},
+  title   = {Core properties of the human genome are not encoded in genomic foundation models},
   author  = {Bussola N. and O'Connell S., Lee S., Hoang D. T., Wirth M., Shavit Y., Daniel N., Nayshool O., Leib G., Zinger T., Ofer D., Kellerman R., Dominissini D., Rechavi G., Beckmann N.and Charney A. W.},
   journal = {In preparation},
   year    = {In preparation},
