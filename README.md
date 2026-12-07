@@ -2,11 +2,10 @@
 
 Code to reproduce every figure, table and quoted number in
 
-> **Genomic Language Models Fail to Localize Sequences at Chromosome Resolution.**
+> **Core properties of the human genome are not encoded in genomic foundation models.**
 
 
-The paper asks whether an embedding from a genomic language model can say where a 131,072 bp piece of the human genome comes from, and how much distortion that survives.
-Five models are compared, read out in seven configurations.
+Genomic foundation models (GFMs) are artificial intelligence models trained on genome sequences. GFMs are intended to provide a digital representation of the human genome that can be used to perform a wide range of medical and scientific tasks. Such tasks require knowledge of basic properties of the genome (e.g., where in the genome a sequence lies), yet GFMs are never taught these properties. As foundation models can acquire abilities beyond the task on which they are trained, whether GFMs have nonetheless learned these properties remains an open question. The study reported here examines whether the digital representation that a GFM returns for a sequence (i.e., its "embedding") encodes which chromosome the sequence comes from. Chromosome identity could be predicted from sequence composition alone (e.g., the relative frequencies of the four DNA bases), and GFM embeddings provided no predictive value beyond this compositional information. Embeddings also did not encode where within a chromosome a sequence lies. When a sequence was shifted, shortened or shuffled, traditional sequence alignment tools still identified its original location, whereas its embedding matched a sequence that was similar in composition but rarely nearby in the genome or on the same chromosome. On five widely used benchmark tasks that detect functional elements (e.g., promoters, enhancers), GFM embeddings offered little advantage over sequence composition alone. Finally, GFMs with the same architecture but random, never-trained weights encoded sequence composition as accurately as trained GFMs. Together, these findings indicate that the predictive value of GFM embeddings can be accounted for by sequence composition, and provide little evidence that GFMs have learned core properties of the human genome.
 
 ## Contents
 
